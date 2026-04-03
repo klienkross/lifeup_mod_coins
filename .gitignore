@@ -1,3 +1,5 @@
 test/
 mod/
 outputs/
+plugins/node_modules/
+plugins/*.tsbuildinfo

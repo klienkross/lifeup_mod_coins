@@ -1,0 +1,17 @@
+{
+  "name": "lifeup-todo-sync-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Build setup for Obsidian LifeUp Todo Sync plugin",
+  "scripts": {
+  "typecheck": "tsc -p tsconfig.json --noEmit",
+  "build": "npm run typecheck && esbuild main.ts --bundle --platform=node --format=cjs --target=es2020 --external:obsidian --outfile=main.js",
+  "watch": "esbuild main.ts --bundle --platform=node --format=cjs --target=es2020 --external:obsidian --outfile=main.js --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "esbuild": "^0.25.10",
+    "obsidian": "^1.8.10",
+    "typescript": "^5.8.3"
+  }
+}

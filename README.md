@@ -186,8 +186,74 @@ LifeUp 写回使用受控区块，插件会覆盖更新该区块而不是反复�
 
 如果模板里不写 `{{skillGuide}}`，插件会自动把技能说明追加到提示词末尾。
 
+### 6. 给其他插件调用（Public API）
+
+本插件实例提供 `getApi()`，其他 Obsidian 插件可以通过插件 ID `lifeup-todo-sync` 获取并调用：
+
+```ts
+import type { App } from 'obsidian';
+import type { LifeUpPluginWithApi } from './plugins/public-api';
+
+async function callLifeUp(app: App) {
+   const plugin = app.plugins.getPlugin('lifeup-todo-sync') as unknown as LifeUpPluginWithApi | null;
+   if (!plugin || typeof plugin.getApi !== 'function') {
+      return;
+   }
+
+   const api = plugin.getApi();
+   await api.createTask('示例任务', { importance: 3, difficulty: 2 });
+   await api.syncActiveDiary({ notifyResult: false });
+}
+```
+
+当前公共 API（`apiVersion = 1`）包含：
+
+- `createTask(title, options?)`
+- `syncActiveDiary(options?)`
+- `pullTasksToActiveDiary(options?)`
+- `analyzeTodo(todoTitle)`
+- `fetchDashboardData(options?)`
+
+可直接复制的模板文件：`plugins/lifeup-api-client-template.ts`
+
+公共 API 详细用法文档：`plugins/PUBLIC_API_USAGE.md`
+
 
 ## 贡献代码：
+
+### 本地 TypeScript 构建（可选）
+
+插件目录已提供最小 TS 构建配置（`plugins/main.ts` + `plugins/tsconfig.json` + `plugins/package.json`）。
+
+在仓库根目录执行：
+
+```powershell
+cd plugins
+npm install
+npm run build
+```
+
+仅做类型检查：
+
+```powershell
+cd plugins
+npm run typecheck
+```
+
+说明：
+
+- 运行时仍由 `plugins/main.js` 被 Obsidian 加载。
+- `npm run build` 会先做 TS 类型检查，再将 `plugins/main.ts` 及其本地模块打包为单文件 `plugins/main.js`。
+- 当前 `plugins/main.ts` 已移除整文件 `@ts-nocheck`，并可通过 TypeScript 编译。
+- 已迁出的强类型模块：`plugins/sync-core.ts`、`plugins/todo-sync-utils.ts`、`plugins/payload-utils.ts`。
+- 批量写入 LifeUp 的两条流程（普通待办/树形待办）已合并为统一实现，减少重复逻辑，便于后续扩展。
+- 数据面板视图已拆分为独立模块：`plugins/panel-view.ts`，视图类型常量位于 `plugins/view-constants.ts`。
+
+发布到 Obsidian 插件目录时，建议只放：
+
+- `main.js`
+- `manifest.json`
+- `styles.css`
 
 **不要pr，我看不懂。想要个人修改可以随意Fork。**
 
