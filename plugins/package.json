@@ -1,0 +1,12 @@
+{
+  "name": "lifeup-todo-sync",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

@@ -19,6 +19,38 @@
 	gap: 8px;
 }
 
+.lifeup-panel-inline-settings {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 6px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-secondary);
+}
+
+.lifeup-panel-inline-setting {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.lifeup-panel-inline-setting label {
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.lifeup-panel-inline-setting input[type='number'] {
+	width: 84px;
+}
+
+.lifeup-panel-details summary {
+	cursor: pointer;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
 .lifeup-panel-list {
 	margin: 0;
 	padding-left: 18px;

@@ -1,3 +1,9 @@
 test/
 mod/
 outputs/
+
+# Obsidian plugin build
+plugins/main.js
+plugins/main.js.bak
+plugins/node_modules/
+plugins/package-lock.json
